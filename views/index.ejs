@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="bg-dark text-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-shield-alt text-teal"></i>
+                STTSE
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tourist">Tourist App</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/guide">Find Guides</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin">Admin Dashboard</a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <button class="btn btn-sm btn-outline-teal me-2" id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-sm btn-outline-light me-2" id="langToggle">
+                            EN/HI
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-teal btn-sm me-2" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-teal btn-sm" href="/register">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section position-relative overflow-hidden">
+        <div class="hero-bg"></div>
+        <div class="container text-center position-relative" style="z-index: 2; padding-top: 150px; padding-bottom: 100px;">
+            <h1 class="display-3 fw-bold mb-4 text-white reveal" data-reveal>
+                Travel Smarter. Stay Safer.
+                <span class="text-teal d-block">Experience Secure Tourism.</span>
+            </h1>
+            <p class="lead mb-5 text-white-50 reveal" style="max-width: 600px; margin: 0 auto;" data-reveal>
+                The world's first integrated travel safety ecosystem with real-time monitoring, 
+                digital identity verification, and emergency response system.
+            </p>
+            
+            <div class="d-flex flex-wrap gap-3 justify-content-center reveal" data-reveal>
+                <a href="/tourist" class="btn btn-teal btn-lg px-4 py-3">
+                    <i class="fas fa-route me-2"></i>
+                    Start Your Journey
+                </a>
+                <button class="btn btn-danger btn-lg px-4 py-3 btn-emergency" id="sosDemo">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    SOS Demo
+                </button>
+            </div>
+        </div>
+        
+        <!-- Animated background elements -->
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="z-index: 1;">
+            <div class="floating-icon" style="top: 20%; left: 10%;"><i class="fas fa-map-marker-alt text-teal"></i></div>
+            <div class="floating-icon" style="top: 30%; right: 15%;"><i class="fas fa-shield-alt text-danger"></i></div>
+            <div class="floating-icon" style="bottom: 30%; left: 20%;"><i class="fas fa-users text-teal"></i></div>
+            <div class="floating-icon" style="bottom: 20%; right: 10%;"><i class="fas fa-satellite-dish text-light"></i></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 display-5 fw-bold reveal" data-reveal>
+                <span class="text-teal">Revolutionary</span> Travel Safety Features
+            </h2>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal" data-reveal>
+                    <div class="feature-card card bg-card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-exclamation-triangle text-danger"></i>
+                            </div>
+                            <h5 class="card-title text-white">One-Tap SOS</h5>
+                            <p class="card-text text-white-75">
+                                Instant emergency alerts with GPS coordinates sent to authorities and emergency contacts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 reveal" data-reveal>
+                    <div class="feature-card card bg-card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-satellite-dish text-teal"></i>
+                            </div>
+                            <h5 class="card-title text-white">Real-Time Tracking</h5>
+                            <p class="card-text text-white-75">
+                                Live GPS monitoring with geofencing alerts for unsafe zones and restricted areas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 reveal" data-reveal>
+                    <div class="feature-card card bg-card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-id-card text-teal"></i>
+                            </div>
+                            <h5 class="card-title text-white">Digital Identity</h5>
+                            <p class="card-text text-white-75">
+                                Blockchain-secured tourist verification with KYC integration and secure credential storage.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 reveal" data-reveal>
+                    <div class="feature-card card bg-card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-users text-teal"></i>
+                            </div>
+                            <h5 class="card-title text-white">Verified Guides</h5>
+                            <p class="card-text text-white-75">
+                                Connect with certified local guides with verified profiles and ratings system.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 reveal" data-reveal>
+                    <div class="feature-card card bg-card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-bus text-teal"></i>
+                            </div>
+                            <h5 class="card-title text-white">Transport Tracking</h5>
+                            <p class="card-text text-white-75">
+                                Real-time public transport information with route optimization and delay alerts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 reveal" data-reveal>
+                    <div class="feature-card card bg-card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-chart-line text-teal"></i>
+                            </div>
+                            <h5 class="card-title text-white">Smart Analytics</h5>
+                            <p class="card-text text-white-75">
+                                AI-powered anomaly detection with predictive safety insights and risk assessment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section with Blurred Photo Panels -->
+    <section class="py-5 bg-darker">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 reveal" data-reveal>
+                    <h3 class="display-6 fw-bold mb-4">
+                        <span class="text-danger">Live</span> Safety Dashboard
+                    </h3>
+                    <p class="lead text-white-75 mb-4">
+                        Watch real-time safety monitoring in action. Our admin dashboard 
+                        provides instant visibility into tourist locations, emergency alerts, 
+                        and threat assessment.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2 text-white-75">
+                            <i class="fas fa-check text-teal me-2"></i>
+                            Real-time heatmap of tourist activities
+                        </li>
+                        <li class="mb-2 text-white-75">
+                            <i class="fas fa-check text-teal me-2"></i>
+                            Instant SOS alert notifications
+                        </li>
+                        <li class="mb-2 text-white-75">
+                            <i class="fas fa-check text-teal me-2"></i>
+                            Geofencing and zone management
+                        </li>
+                        <li class="mb-2 text-white-75">
+                            <i class="fas fa-check text-teal me-2"></i>
+                            Emergency response coordination
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 reveal" data-reveal>
+                    <!-- Blurred Photo Panel -->
+                    <div class="photo-panel" style="background-image: url('https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop');">
+                        <div class="photo-panel-content">
+                            <div class="demo-stats">
+                                <h5 class="text-center mb-4 text-white">Live System Status</h5>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div class="stat-item text-center">
+                                            <div class="stat-number text-teal" id="activeTourists">247</div>
+                                            <div class="stat-label text-white-50">Active Tourists</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item text-center">
+                                            <div class="stat-number text-success" id="safeZones">156</div>
+                                            <div class="stat-label text-white-50">Safe Zones</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item text-center">
+                                            <div class="stat-number text-warning" id="activeGuides">43</div>
+                                            <div class="stat-label text-white-50">Online Guides</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item text-center">
+                                            <div class="stat-number text-danger" id="emergencyAlerts">0</div>
+                                            <div class="stat-label text-white-50">Active Alerts</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section with Texture Fades -->
+    <section class="py-5 texture-fade">
+        <div class="container text-center">
+            <h3 class="display-6 fw-bold mb-4 reveal" data-reveal>
+                Ready to Transform Your Travel Experience?
+            </h3>
+            <p class="lead text-white-75 mb-5 reveal" data-reveal>
+                Join thousands of smart travelers who prioritize safety and convenience.
+            </p>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 reveal" data-reveal>
+                    <div class="cta-card card bg-card border-0 p-4 texture-fade">
+                        <i class="fas fa-user-plus text-teal fa-2x mb-3"></i>
+                        <h5 class="text-white">For Tourists</h5>
+                        <p class="text-white-75 mb-3">Create your digital identity and start traveling safely.</p>
+                        <a href="/register?role=tourist" class="btn btn-teal">Register as Tourist</a>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal" data-reveal>
+                    <div class="cta-card card bg-card border-0 p-4 texture-fade">
+                        <i class="fas fa-map-signs text-teal fa-2x mb-3"></i>
+                        <h5 class="text-white">For Guides</h5>
+                        <p class="text-white-75 mb-3">Join our verified guide network and earn more.</p>
+                        <a href="/register?role=guide" class="btn btn-outline-teal">Become a Guide</a>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal" data-reveal>
+                    <div class="cta-card card bg-card border-0 p-4 texture-fade">
+                        <i class="fas fa-shield-alt text-teal fa-2x mb-3"></i>
+                        <h5 class="text-white">For Authorities</h5>
+                        <p class="text-white-75 mb-3">Monitor and ensure tourist safety in your region.</p>
+                        <a href="/admin" class="btn btn-outline-light">Admin Access</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-darker border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-white">STTSE</h5>
+                    <p class="text-white-50">Smart Travel & Tourist Safety Ecosystem</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-white-50 mb-0">
+                        Built for safer, smarter travel experiences.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SOS Demo Modal -->
+    <div class="modal fade" id="sosModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-danger text-white border-0">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Emergency Alert Demo
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-siren fa-3x text-white pulsing-icon"></i>
+                    </div>
+                    <h4>SOS Alert Activated!</h4>
+                    <p class="mb-3">Emergency services and contacts have been notified.</p>
+                    <div class="alert alert-light text-dark mb-3">
+                        <strong>Location:</strong> 28.6129°N, 77.2295°E<br>
+                        <strong>Time:</strong> <span id="sosTime"></span><br>
+                        <strong>Tourist ID:</strong> STTSE-DEMO-001
+                    </div>
+                    <p class="small">This is a demonstration. No actual emergency services have been contacted.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close Demo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+    
+    <script>
+        // Initialize Socket.IO
+        const socket = io();
+        
+        // Animate counters
+        function animateCounter(id, target) {
+            const element = document.getElementById(id);
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 20);
+        }
+        
+        // Start counter animations
+        document.addEventListener('DOMContentLoaded', () => {
+            animateCounter('activeTourists', 247);
+            animateCounter('safeZones', 156);
+            animateCounter('activeGuides', 43);
+            animateCounter('emergencyAlerts', 0);
+            
+            // SOS Demo functionality
+            const sosDemo = document.getElementById('sosDemo');
+            const sosModal = new bootstrap.Modal(document.getElementById('sosModal'));
+            
+            sosDemo.addEventListener('click', () => {
+                document.getElementById('sosTime').textContent = new Date().toLocaleTimeString();
+                sosModal.show();
+                
+                // Emit demo SOS alert
+                socket.emit('sos-alert', {
+                    userId: 'demo-user',
+                    latitude: 28.6129,
+                    longitude: 77.2295,
+                    message: 'Demo SOS Alert - This is a test',
+                    timestamp: new Date()
+                });
+            });
+        });
+    </script>
+</body>
+</html>
